@@ -1,0 +1,51 @@
+/* Styling for Home Page Section */
+.home-page {
+    text-align: center;
+    margin: 120px 0 50px 0;  /* Add margin to the top to offset fixed header */
+    padding: 0 20px;
+  }
+  
+  .section-title {
+    font-size: 3rem;  /* Increase font size for the section title */
+    color: #333;
+    margin-bottom: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  .images-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+  
+  .image-card {
+    text-align: center;
+    width: 40%;
+  }
+  
+  .event-image {
+    width: 80%;  /* Resize the images to 80% of the container width */
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .image-description {
+    font-size: 1.5rem;  /* Increase text size for image description */
+    color: #555;
+    margin-top: 15px;  /* Added space between the image and description */
+  }
+  
+  .tagline {
+    font-size: 3rem;  /* Make tagline bigger */
+    color: #333;
+    font-weight: 700;  /* Make the tagline bold */
+    text-transform: uppercase;
+    letter-spacing: 2px;  /* Add some spacing between letters */
+    margin-top: 40px;  /* Space above tagline */
+    margin-bottom: 30px;  /* Space below tagline to bring it closer to the footer */
+  }
+  

@@ -1,0 +1,211 @@
+/* Reset */
+.header {
+  background-color: #000; /* Black header background color */
+  color: #fff; /* White text color */
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+}
+
+.footer {
+  background-color: #000; /* Black footer background color */
+  color: #fff; /* White text color */
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5vw;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  margin: 0;  /* Remove space between footer and main content */
+  box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-button {
+  background-color: #fff; /* White background for buttons */
+  border: 2px solid #000; /* Black border */
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 1.2vw;
+  cursor: pointer;
+  margin-right: 10px;
+  color: #000; /* Black text color */
+}
+
+.title {
+  color: #fff; /* White text color */
+  font-size: 2vw;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.login-button {
+  background-color: #fff; /* White background */
+  border: 1px solid #000; /* Black border */
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-size: 1.2vw;
+  cursor: pointer;
+  color: #000; /* Black text color */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;   /* Ensure full height */
+  width: 100%;    /* Ensure full width */
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #000; /* Black text color */
+  overflow-x: hidden;  /* Prevent horizontal scrolling */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* Header and Footer */
+.header, .footer {
+  background-color: #000; /* Black background */
+  color: #fff; /* White text color */
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Main Section */
+.main-content {
+  background-color: #fff; /* White background */
+  color: #000; /* Black text color */
+  padding: 20px;
+  text-align: center;
+  flex-grow: 1;
+  width: 100%;    /* Ensure full width */
+  padding-top: 70px; /* Allow space for fixed header */
+  padding-bottom: 20px;  /* Reduce space for footer */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-size: 2.5vw; /* Increase font size for better visibility */
+  font-weight: bold;
+  margin-bottom: 10px; /* Reduce bottom margin */
+  margin-top: 0; /* Ensure no top margin */
+}
+
+/* Image Container */
+.image-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;  /* Ensure full width */
+  margin: 0;
+}
+
+.image-box {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  max-height: 400px;
+}
+
+.image-box img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.image-caption {
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 1.5vw;
+  color: #000; /* Black text color */
+}
+
+/* Booking Styles */
+.booking-container {
+  background-color: #fff; /* White background */
+  padding: 20px;
+  border-radius: 10px;
+  width: 600px;
+  text-align: center;
+  color: #000; /* Black text color */
+}
+.input-select, .confirm-button {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #000; /* Black border */
+  background-color: #fff; /* White background */
+  color: #000; /* Black text color */
+}
+
+.confirm-button {
+  background-color: #000; /* Black background */
+  color: #fff; /* White text color */
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.confirm-button:hover {
+  background-color: #333; /* Darker gray on hover */
+}
+
+/* Footer */
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  margin: 0;  /* Remove space between footer and main content */
+  box-sizing: border-box;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-icon img {
+  width: 30px;  /* Set a fixed width */
+  height: 30px; /* Set a fixed height */
+  object-fit: contain; /* Maintain aspect ratio */
+}
+
+.upcoming-events-title {
+  font-size: 2.5vw; /* Adjust size as needed */
+  font-weight: bold; /* Make it bold */
+  color: #000; /* Black text color */
+  margin: 20px 0; /* Add some margin for spacing */
+  text-align: center; /* Center the text */
+}
