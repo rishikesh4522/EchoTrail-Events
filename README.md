@@ -1,70 +1,227 @@
-# Getting Started with Create React App
+# EchoTrail Events
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, full-stack MERN (MongoDB, Express, React, Node.js) event management and ticket booking platform.
+
+![EchoTrail Events](https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&h=400&fit=crop)
+
+## Features
+
+### Event Management
+- Browse and search events with advanced filtering
+- Filter by event type (concerts, conferences, festivals, etc.)
+- Featured events showcase
+- Real-time ticket availability
+
+### User Authentication
+- Secure JWT-based authentication
+- Password hashing with bcrypt
+- Protected routes and API endpoints
+- User profile management
+
+### Booking System
+- Easy ticket booking flow
+- Multiple ticket quantity selection
+- Booking history and management
+- Ticket cancellation support
+
+### Modern UI/UX
+- Sleek dark theme with gradient accents
+- Fully responsive design
+- Smooth animations and transitions
+- Intuitive navigation
+
+## Tech Stack
+
+### Frontend
+- **React 18** - UI library
+- **React Router v6** - Client-side routing
+- **Axios** - HTTP client
+- **Context API** - State management
+- **CSS3** - Modern styling with CSS variables
+
+### Backend
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **MongoDB** - NoSQL database
+- **Mongoose** - ODM for MongoDB
+- **JWT** - Authentication tokens
+- **bcryptjs** - Password hashing
+- **Helmet** - Security headers
+- **express-rate-limit** - Rate limiting
+
+## Project Structure
+
+```
+EchoTrail-Events/
+├── backend/
+│   ├── config/
+│   │   └── db.js              # Database connection
+│   ├── middleware/
+│   │   ├── auth.js            # JWT authentication
+│   │   └── validate.js        # Input validation
+│   ├── models/
+│   │   ├── Event.js           # Event schema
+│   │   ├── Ticket.js          # Ticket schema
+│   │   └── User.js            # User schema
+│   ├── routes/
+│   │   ├── auth.js            # Auth endpoints
+│   │   ├── bookings.js        # Booking endpoints
+│   │   └── events.js          # Event endpoints
+│   ├── seed/
+│   │   └── seed.js            # Database seeder
+│   ├── .env                   # Environment variables
+│   ├── package.json
+│   └── Server.js              # Express app entry
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/        # Reusable components
+│   │   │   ├── Navbar/
+│   │   │   ├── Footer/
+│   │   │   ├── EventCard/
+│   │   │   └── LoadingSpinner/
+│   │   ├── context/
+│   │   │   └── AuthContext.js # Auth state management
+│   │   ├── pages/             # Page components
+│   │   │   ├── Home/
+│   │   │   ├── Auth/
+│   │   │   ├── Events/
+│   │   │   ├── EventDetail/
+│   │   │   ├── MyBookings/
+│   │   │   └── Profile/
+│   │   ├── services/
+│   │   │   └── api.js         # Axios instance
+│   │   ├── config/
+│   │   │   └── api.js         # API configuration
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   └── index.js
+│   ├── .env
+│   └── package.json
+│
+└── package.json               # Root package.json
+```
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v16 or higher)
+- MongoDB (local or Atlas)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/EchoTrail-Events.git
+   cd EchoTrail-Events
+   ```
+
+2. **Install all dependencies**
+   ```bash
+   npm run install:all
+   ```
+
+3. **Configure environment variables**
+
+   Backend (`backend/.env`):
+   ```env
+   MONGODB_URI=mongodb://localhost:27017/EchoTrail
+   JWT_SECRET=your-super-secret-jwt-key-change-in-production
+   PORT=5000
+   NODE_ENV=development
+   ```
+
+   Frontend (`frontend/.env`):
+   ```env
+   REACT_APP_API_URL=http://localhost:5000/api
+   ```
+
+4. **Seed the database** (optional)
+   ```bash
+   npm run seed
+   ```
+
+5. **Start the application**
+   ```bash
+   npm start
+   ```
+
+   This will start both the backend (port 5000) and frontend (port 3000).
+
+## API Endpoints
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/signup` | Register new user |
+| POST | `/api/auth/login` | Login user |
+| GET | `/api/auth/me` | Get current user |
+| PUT | `/api/auth/profile` | Update profile |
+
+### Events
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/events` | Get all events (with filters) |
+| GET | `/api/events/featured` | Get featured events |
+| GET | `/api/events/:id` | Get event by ID |
+| GET | `/api/events/types/list` | Get all event types |
+
+### Bookings
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/bookings` | Book tickets |
+| GET | `/api/bookings` | Get user's bookings |
+| GET | `/api/bookings/:id` | Get booking details |
+| PUT | `/api/bookings/:id/cancel` | Cancel booking |
+
+## Security Features
+
+- **Password Hashing**: All passwords are hashed using bcrypt with 12 salt rounds
+- **JWT Authentication**: Secure token-based authentication with 7-day expiry
+- **Rate Limiting**: API rate limiting (100 requests per 15 minutes)
+- **Helmet**: HTTP security headers
+- **Input Validation**: Server-side validation for all inputs
+- **CORS**: Configured for secure cross-origin requests
+
+## UI Design
+
+The application features a modern dark theme with:
+- **Primary Gradient**: `#667eea → #764ba2` (Purple-blue gradient)
+- **Background**: `#0a0a0f` (Deep dark)
+- **Cards**: Subtle glass-morphism effect
+- **Typography**: Inter font family
+- **Animations**: Smooth transitions and hover effects
+
+## Responsive Design
+
+- **Desktop**: Full layout with sidebar filters
+- **Tablet**: Collapsible navigation
+- **Mobile**: Stack layout with hamburger menu
 
 ## Available Scripts
 
-In the project directory, you can run:
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start both frontend and backend |
+| `npm run install:all` | Install all dependencies |
+| `npm run seed` | Seed database with sample events |
+| `npm run server` | Start backend only |
+| `npm run client` | Start frontend only |
 
-### `npm start`
+## Contributing
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## License
 
-### `npm test`
+This project is licensed under the MIT License.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Author
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Prajwal** - Full Stack Developer
